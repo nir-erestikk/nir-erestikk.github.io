@@ -40,21 +40,22 @@ const dormViews = document.querySelectorAll('.dorm-view');
 
 dormButtons.forEach(button => {
     button.addEventListener('click', () => {
-        const dormName = button.getAttribute('data-dorm');
+        const dormName = button.dataset.dorm;
+        const targetView = document.getElementById(`dorm-${dormName}`);
 
-        // 1. Меняем активную кнопку
         dormButtons.forEach(btn => btn.classList.remove('active'));
+        dormViews.forEach(view => view.classList.remove('active'));
+
         button.classList.add('active');
 
-        // 2. Показываем нужное общежитие и скрываем остальные
-        dormViews.forEach(view => {
-            view.classList.remove('active');
-            if (view.id === `dorm-${dormName}`) {
-                view.classList.add('active');
-            }
-        });
+        if (targetView) {
+            targetView.classList.add('active');
+        } else {
+            console.error(`Не найден блок dorm-${dormName}`);
+        }
     });
 });
+
 
 document.addEventListener("DOMContentLoaded", () => {
     const charCards = document.querySelectorAll('.char-card');
