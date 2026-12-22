@@ -1,39 +1,69 @@
 document.addEventListener("DOMContentLoaded", () => {
     const overlay = document.querySelector(".transition-overlay");
 
-    // 1. Эффект при загрузке: убираем шторку вверх
-    setTimeout(() => {
-        overlay.classList.remove("active");
-        // Смещаем шторку вверх за пределы экрана
-        overlay.style.transform = "translateY(-100%)";
-    }, 100);
+    const openCurtain = () => {
+        if (!overlay) return;
+        overlay.classList.remove("no-transition", "active");
+        overlay.classList.add("exit-up");
+    };
 
-    // 2. Эффект при клике на ссылки 
+    // 1. При загрузке: плавно убираем шторку вверх
+    if (overlay) {
+        requestAnimationFrame(() => {
+            setTimeout(openCurtain, 100);
+        });
+    }
+
+    // Страховка для кнопки "Назад" в браузере, чтобы экран не застрял чёрным
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+            openCurtain();
+        }
+    });
+
+    // 2. При клике на ссылки меню и кнопки перехода
     const links = document.querySelectorAll(".transition-trigger, .menu-link");
 
     links.forEach(link => {
         link.addEventListener("click", (e) => {
             const targetUrl = link.getAttribute("href");
 
-            // Проверяем, что ссылка ведет на другую страницу и это не текущая страница
-            if (targetUrl && targetUrl !== "#" && !link.classList.contains("active")) {
-                e.preventDefault(); // Останавливаем мгновенный переход
-
-                // Возвращаем шторку снизу, закрывая экран
-                overlay.style.transform = "translateY(100%)";
-                
-                setTimeout(() => {
-                    overlay.classList.add("active");
-                }, 10);
-
-                // После того как шторка полностью закрыла экран (через 600мс), переходим на страницу
-                setTimeout(() => {
-                    window.location.href = targetUrl;
-                }, 600);
+            // Игнорируем пустые ссылки, якоря (#...), текущую страницу, внешние ссылки и открытие в новой вкладке
+            if (
+                !targetUrl ||
+                targetUrl.startsWith("#") ||
+                link.target === "_blank" ||
+                link.classList.contains("active") ||
+                (link.origin && link.origin !== window.location.origin) ||
+                e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0
+            ) {
+                return;
             }
+
+            e.preventDefault();
+
+            if (!overlay) {
+                window.location.href = targetUrl;
+                return;
+            }
+
+            // Мгновенно перемещаем шторку вниз без анимации
+            overlay.classList.add("no-transition");
+            overlay.classList.remove("exit-up", "active");
+            void overlay.offsetWidth; // заставляем браузер сразу применить позицию
+
+            // Плавно поднимаем шторку снизу и ОСТАВЛЯЕМ её закрытой
+            overlay.classList.remove("no-transition");
+            overlay.classList.add("active");
+
+            // Переходим на новую страницу после полного закрытия экрана
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 650);
         });
     });
 });
+
 // Переключение общежитий в альбомах
 const dormButtons = document.querySelectorAll('.dorm-btn');
 const dormViews = document.querySelectorAll('.dorm-view');
