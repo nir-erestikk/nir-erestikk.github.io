@@ -131,10 +131,3 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
-
-.hero-content img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 0 auto 20px;
-}
