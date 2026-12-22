@@ -602,7 +602,7 @@ html {
         padding: 0 10px;
     }
         .hero-title {
-        font-size: clamp(1rem, 5.2vw, 1.6rem);
+        font-size: clamp(1rem, 8vw, 1.6rem);
         letter-spacing: 1px;
         white-space: nowrap;
         margin-bottom: 12px;
