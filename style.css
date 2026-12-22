@@ -398,7 +398,7 @@ html {
     width: 100%;
     height: 100%;
     border: 3px solid #c59f49; /* Красный цвет Хартслабьюла (можно менять под общежитие) */
-    box-sizing: border-border;
+    box-sizing: border-box;
     pointer-events: none;
     opacity: 0;
     z-index: 3;
@@ -592,7 +592,6 @@ html {
         margin-bottom: 20px;
         padding: 0 10px;
     }
-}
 }
 
 /* Дополнительно для совсем маленьких экранов (смартфоны до 480px) */
