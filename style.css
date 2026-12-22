@@ -437,30 +437,39 @@ html {
 }
 
 /* Адаптируем под мобильные экраны (вертикальный список вместо аккордеона) */
+/* Адаптируем под мобильные экраны и сильный зум (без изменения размера карточек) */
 @media (max-width: 768px) {
     .character-accordion {
         flex-direction: column;
+        align-items: center;
+        width: 100%;
         height: auto;
-        gap: 10px; /* Небольшой отступ между карточками */
+        gap: 16px;
         background: transparent;
         border: none;
+        box-shadow: none;
     }
 
     .char-card {
-        height: 200px; /* Фиксированная комфортная высота для всех карточек */
-        border-radius: 6px;
-        border-right: none;
-        border: 1px solid rgba(212, 175, 55, 0.2);
+        flex: none;
+        width: 240px;
+        max-width: 240px;
+        height: 340px; /* Вертикальная карточка, как на 1-м скрине */
+        border-radius: 8px;
+        border: 1px solid rgba(212, 175, 55, 0.25);
+        transition: none; /* Убираем анимацию размера самого бокса */
     }
 
-    /* ОТКЛЮЧАЕМ увеличение высоты и масштабирование картинки на мобильных */
+    /* При наведении или нажатии размер бокса НЕ меняется */
     .char-card:hover {
         flex: none;
-        height: 200px; /* Высота НЕ увеличивается */
+        width: 240px;
+        max-width: 240px;
+        height: 340px;
     }
 
     .char-card:hover .char-sprite {
-        transform: none; /* Отключаем приближение изображения */
+        transform: none;
     }
 }
 
